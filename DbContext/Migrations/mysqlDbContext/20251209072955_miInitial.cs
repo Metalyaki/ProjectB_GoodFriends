@@ -14,9 +14,6 @@ namespace DbContext.Migrations.mysqlDbContext
             migrationBuilder.EnsureSchema(
                 name: "supusr");
 
-            migrationBuilder.EnsureSchema(
-                name: "dbo");
-
             migrationBuilder.AlterDatabase()
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -56,27 +53,6 @@ namespace DbContext.Migrations.mysqlDbContext
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Quotes", x => x.QuoteId);
-                })
-                .Annotation("MySql:CharSet", "utf8mb4");
-
-            migrationBuilder.CreateTable(
-                name: "Users",
-                schema: "dbo",
-                columns: table => new
-                {
-                    UserId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
-                    UserName = table.Column<string>(type: "varchar(200)", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Password = table.Column<string>(type: "varchar(200)", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    UserRole = table.Column<string>(type: "varchar(200)", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Email = table.Column<string>(type: "varchar(200)", nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Users", x => x.UserId);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -215,10 +191,6 @@ namespace DbContext.Migrations.mysqlDbContext
             migrationBuilder.DropTable(
                 name: "Pets",
                 schema: "supusr");
-
-            migrationBuilder.DropTable(
-                name: "Users",
-                schema: "dbo");
 
             migrationBuilder.DropTable(
                 name: "Quotes",

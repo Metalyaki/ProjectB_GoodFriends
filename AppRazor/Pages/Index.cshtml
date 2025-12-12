@@ -1,0 +1,58 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to my Razor Pages.</h1>
+    <p>Project B assignment created by Alfons Newberg</p>
+</div>
+
+<div class="container px-4 py-4" id="webapi-info">
+    <h2 class="pb-2 border-bottom">Friends info</h2>
+    <p>Below you see an overview of the content presented by the WebApi. Click on the link to see details. </p>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 py-5">
+        <div class="col d-flex align-items-start">
+            <i class="bi bi-people-fill text-body-secondary flex-shrink-0 me-3" style="font-size: 1.75rem;"></i>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends</h3>
+                <p>@Model.GuestInfo.Item.Db.NrSeededFriends seeded</p>
+                <a href="#list-of-items" class="btn btn-primary">
+                    See details
+                </a>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <i class="bi bi-heart-fill text-body-secondary flex-shrink-0 me-3" style="font-size: 1.75rem;"></i>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Pets</h3>
+                <p>@Model.GuestInfo.Item.Db.NrSeededPets seeded</p>
+                <a href="#list-of-items" class="btn btn-primary">
+                    See details
+                </a>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <i class="bi bi-geo-alt-fill text-body-secondary flex-shrink-0 me-3" style="font-size: 1.75rem;"></i>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Adresses</h3>
+                <p>@Model.GuestInfo.Item.Db.NrSeededAddresses seeded</p>
+                <a href="#list-of-items" class="btn btn-primary">
+                    See details
+                </a>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <i class="bi bi-chat-quote-fill text-body-secondary flex-shrink-0 me-3" style="font-size: 1.75rem;"></i>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Quotes</h3>
+                <p>@Model.GuestInfo.Item.Db.NrSeededQuotes seeded</p>
+                <a href="#list-of-items" class="btn btn-primary">
+                    See details
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+﻿@page
+@model AppRazor.Namespace.FriendsAndPetsPageModel
+@{
+}
+
+
+<div class="text-center">
+    <h1 class="display-4">Friends And Pets By Country</h1>
+</div>
+
+
+
+<div class="container px-4 py-4" id="webapi-info">
+    <h2 class="pb-2 border-bottom">City info</h2>
+    <p>All friends and pets in each city of selected country.</p>
+
+    <form class="needs-validation" method="post" novalidate>
+        <div class="row mb-2 text-center">
+            <div class="col-md-10 themed-grid-col">
+                <label for="countrySelect" class="form-label">Country Select</label>
+                <select asp-for="SelectedCountry" asp-items="Html.GetEnumSelectList<AppRazor.Namespace.CountryEnum>()"
+                    class="form-control" id="countrySelect">
+                    <option value="">Pick one</option>
+                </select>
+            </div>
+            <div class="col-md-2 themed-grid-col">
+                <button class="btn btn-success btn-sm" type="submit">Submit</button>
+            </div>
+        </div>
+    </form>
+    @{
+        foreach (var item in Model?.FriendsAndPetsGroupJoin)
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 py-5">
+                <div class="col d-flex align-items-start">
+                    <img src="@(item.Country switch
+                    {
+                        "Sweden"  => Url.Content("~/lib/SVG-ProjB/se.svg"),
+                        "Denmark" => Url.Content("~/lib/SVG-ProjB/dk.svg"),
+                        "Norway"  => Url.Content("~/lib/SVG-ProjB/sj.svg"),
+                        "Finland" => Url.Content("~/lib/SVG-ProjB/fi.svg"),
+                        _         => Url.Content("~/lib/SVG-ProjB/se.svg")
+                    })"
+                    alt="Country flag" class="me-3" style="width:1.75rem; height:1.75rem;" />
+                    <div>
+                        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">@item.City</h3>
+                        <p>@item.FriendCount friends</p>
+                        <p>@item.PetCount pets</p>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

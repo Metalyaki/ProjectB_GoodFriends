@@ -1,0 +1,58 @@
+﻿@page
+@model AppRazor.Namespace.FriendsByCountryPageModel
+@{
+
+    ViewData["Title"] = "FriendsByCountry Overview";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Friends By Country</h1>
+</div>
+
+<div class="container px-4 py-4" id="webapi-info">
+    <h2 class="pb-2 border-bottom">Friends info</h2>
+    <p>All friends in each country.</p>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 py-5">
+        <div class="col d-flex align-items-start">
+            <img src="~/lib/SVG-ProjB/se.svg" alt="People icon" class="me-3" style="width:1.75rem; height:1.75rem;" />
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Sweden</h3>
+                <p>@Model.SwedenCount friends</p>
+                <a href="#list-of-items" class="btn btn-primary">
+                    See details
+                </a>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <img src="~/lib/SVG-ProjB/sj.svg" alt="People icon" class="me-3" style="width:1.75rem; height:1.75rem;" />
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Norway</h3>
+                <p>@Model.NorwayCount friends</p>
+                <a href="#list-of-items" class="btn btn-primary">
+                    See details
+                </a>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <img src="~/lib/SVG-ProjB/dk.svg" alt="People icon" class="me-3" style="width:1.75rem; height:1.75rem;" />
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Denmark</h3>
+                <p>@Model.DenmarkCount friends</p>
+                <a href="#list-of-items" class="btn btn-primary">
+                    See details
+                </a>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <img src="~/lib/SVG-ProjB/fi.svg" alt="People icon" class="me-3" style="width:1.75rem; height:1.75rem;" />
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Finland</h3>
+                <p>@Model.FinlandCount friends</p>
+                <a href="#list-of-items" class="btn btn-primary">
+                    See details
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
