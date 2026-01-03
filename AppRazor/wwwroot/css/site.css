@@ -29,3 +29,356 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.text-gradient {
+    background: linear-gradient(90deg, #ff6f61, #ffcc00, #4caf50, #2196f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;       /* prevents clipping */
+    line-height: 1.2;            /* more breathing room */
+    padding-bottom: 0.25rem;     /* fixes bottom cut-off */
+}
+
+
+.flag-icon {
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid #000;
+    border-radius: 50%;   /* optional circular look */
+    display: inline-block;
+    object-fit: cover;    /* ensures the SVG fills the box */
+    padding: 0;           /* removes extra gap */
+}
+
+
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,0.2);
+}
+
+/* Scope all styles to this page */
+#friends-by-country-page .text-gradient {
+    background: linear-gradient(90deg, #ff6f61, #ffcc00, #4caf50, #2196f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    line-height: 1.2;
+    padding-bottom: 0.25rem;
+}
+
+#friends-by-country-page .flag-icon {
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid #000;
+    border-radius: 50%;
+    object-fit: cover;
+    display: inline-block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#friends-by-country-page .flag-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+
+#friends-by-country-page .hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#friends-by-country-page .hover-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,0.25);
+}
+
+#friends-by-country-page .glow-btn {
+    transition: box-shadow 0.3s ease;
+}
+#friends-by-country-page .glow-btn:hover {
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+/* Scope styles to Seed page */
+#seed-page .text-gradient {
+    background: linear-gradient(90deg, #4caf50, #81c784, #c8e6c9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    line-height: 1.2;
+    padding-bottom: 0.25rem;
+}
+
+#seed-page .hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#seed-page .hover-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,0.25);
+}
+
+#seed-page .fancy-input {
+    border: 2px solid #4caf50;
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+#seed-page .fancy-input:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+#seed-page .glow-btn {
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+#seed-page .glow-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+}
+/* Scope styles to homepage */
+#homepage .text-gradient {
+    background: linear-gradient(90deg, #ff6f61, #ffcc00, #4caf50, #2196f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    line-height: 1.2;
+    padding-bottom: 0.25rem;
+}
+
+#homepage .hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#homepage .hover-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,0.25);
+}
+
+#homepage .glow-icon {
+    transition: text-shadow 0.3s ease, transform 0.3s ease;
+}
+#homepage .glow-icon:hover {
+    transform: scale(1.2);
+    text-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+
+#homepage .glow-btn {
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+#homepage .glow-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+
+/* Scoped styles for List of Friends page */
+#list-of-friends .text-gradient {
+    background: linear-gradient(90deg, #ff6f61, #ffcc00, #4caf50, #2196f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    line-height: 1.2;
+    padding-bottom: 0.25rem;
+}
+
+#list-of-friends .fancy-input {
+    border: 2px solid #258cfb33;
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+#list-of-friends .fancy-input:focus {
+    border-color: #258cfb;
+    box-shadow: 0 0 10px rgba(37,140,251,0.4);
+}
+
+#list-of-friends .hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#list-of-friends .hover-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,0.15);
+}
+
+#list-of-friends .glow-btn {
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+#list-of-friends .glow-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(37,140,251,0.4);
+}
+
+#list-of-friends .pagination .page-link {
+    border-radius: 8px;
+    margin: 0 0.15rem;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+#list-of-friends .pagination .page-item.active .page-link {
+    background-color: #258cfb;
+    border-color: #258cfb;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(37,140,251,0.4);
+}
+
+/* Scoped styles for View Friend page */
+#view-group {
+    --accent: #258cfb;
+    --muted: #6c757d;
+    --radius: 8px;
+}
+
+/* Gradient heading */
+#view-group .text-gradient {
+    background: linear-gradient(90deg, #ff6f61, #ffcc00, #4caf50, #2196f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Section boxes */
+#view-group .bordered-box {
+    border: 2px solid rgba(0,0,0,0.25);
+    border-radius: var(--radius);
+    padding: 1rem;
+    background-color: #fdfdfd;
+    margin-bottom: 1.5rem;
+}
+
+/* Inputs */
+#view-group .fancy-input {
+    border: 2px solid rgba(0,0,0,0.35);
+    border-radius: var(--radius);
+    background-color: #fff;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+#view-group .fancy-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(37,140,251,0.4);
+}
+
+/* Glow button */
+#view-group .glow-btn {
+    border: 2px solid rgba(0,0,0,0.35);
+    border-radius: var(--radius);
+    padding: 0.4rem 0.6rem;
+    background-color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+#view-group .glow-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(37,140,251,0.4);
+}
+
+/* Grid headers and cells */
+#view-group .themed-grid-head-col {
+    background-color: rgba(37,140,251,0.15);
+    border: 2px solid rgba(0,0,0,0.35);
+    border-radius: var(--radius);
+    padding: 0.5rem;
+}
+#view-group .themed-grid-col {
+    background-color: #f8f9fa;
+    border: 2px solid rgba(0,0,0,0.25);
+    border-radius: var(--radius);
+    padding: 0.5rem;
+}
+
+/* Hover card effect */
+#view-group .hover-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Labels inside address */
+#view-group .form-label.small {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* Scoped styles for Edit Friend page */
+#edit-friend-page {
+    --accent: #258cfb;
+    --muted: #6c757d;
+    --radius: 8px;
+}
+
+/* Gradient heading */
+#edit-friend-page .text-gradient {
+    background: linear-gradient(90deg, #ff6f61, #ffcc00, #4caf50, #2196f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Section boxes */
+#edit-friend-page .bordered-box {
+    border: 2px solid rgba(0,0,0,0.25);
+    border-radius: var(--radius);
+    padding: 1rem;
+    background-color: #fdfdfd;
+    margin-bottom: 1.5rem;
+}
+
+/* Inputs */
+#edit-friend-page .fancy-input {
+    border: 2px solid rgba(0,0,0,0.35);
+    border-radius: var(--radius);
+    background-color: #fff;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#edit-friend-page .fancy-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(37,140,251,0.4);
+}
+
+/* Glow button */
+#edit-friend-page .glow-btn {
+    border: 2px solid rgba(0,0,0,0.35);
+    border-radius: var(--radius);
+    padding: 0.4rem 0.6rem;
+    background-color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#edit-friend-page .glow-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(37,140,251,0.4);
+}
+
+/* Grid headers and cells */
+#edit-friend-page .themed-grid-head-col {
+    background-color: rgba(37,140,251,0.15);
+    border: 2px solid rgba(0,0,0,0.35);
+    border-radius: var(--radius);
+    padding: 0.5rem;
+}
+
+#edit-friend-page .themed-grid-col {
+    background-color: #f8f9fa;
+    border: 2px solid rgba(0,0,0,0.25);
+    border-radius: var(--radius);
+    padding: 0.5rem;
+}
+
+/* Hover card effect */
+#edit-friend-page .hover-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Small labels */
+#edit-friend-page .form-label.small {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+#edit-friend-page .btn-success {
+    border: 2px solid rgba(0,0,0,0.35);
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#edit-friend-page .btn-success:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 12px rgba(37,140,251,0.4);
+}
+#edit-friend-page .btn-success {
+    background-color: #258cfb; 
+    border-color: rgba(0,0,0,0.35);
+    color: #fff !important;
+}

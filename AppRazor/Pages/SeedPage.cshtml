@@ -2,27 +2,40 @@
 @model AppRazor.Namespace.SeedPageModel
 @{
 }
+<div id="seed-page" class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-3 fw-bold text-gradient">🌱 Seed Your Friends 🌱</h1>
+        <p class="lead text-muted">Seeding friends will also add pets, quotes, and addresses.</p>
+    </div>
 
-<div class="container px-4 py-4" id="seed">
-    <h2 class="pb-2 border-bottom">Seed friends</h2>
-    <p>Seeding friends will also add pets, quotes and addresses.</p>
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4 hover-card">
+                <div class="card-body p-4">
+                    <form class="needs-validation" method="post" novalidate>
+                        <!-- Number of Items -->
+                        <div class="mb-4">
+                            <label for="nrItems" class="form-label fw-bold">🔢 Number of Items</label>
+                            <input asp-for="NrOfItemsToSeed" type="number" 
+                                   class="form-control form-control-lg fancy-input" 
+                                   id="nrItems" placeholder="Enter number" 
+                                   value="@Model.NrOfItemsToSeed">
+                            <span asp-validation-for="NrOfItemsToSeed" class="invalid-feedback"></span>
+                        </div>
 
-    <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
-        <div class="col-md-7 col-lg-8">
-            <form class="needs-validation" method="post" novalidate>
-                <div class="row g-3">
-                    <div class="col-sm-6">
-                        <label for="nrItems" class="form-label">Number of items</label>
-                        <input asp-for="NrOfItemsToSeed" type="text" class="form-control" id="nrItems" placeholder="" value="@Model.NrOfItemsToSeed">
-                        <span asp-validation-for="NrOfItemsToSeed" class="invalid-feedback"></span>
-                        
-                        <label for="removeSeeds" class="form-check-label" >Clear before seeding</label>
-                        <input asp-for="RemoveSeeds" class="form-check-input" type="checkbox" id="removeSeeds">
-                        
-                    </div>
+                        <!-- Clear Seeds -->
+                        <div class="form-check mb-4">
+                            <input asp-for="RemoveSeeds" class="form-check-input" type="checkbox" id="removeSeeds">
+                            <label for="removeSeeds" class="form-check-label fw-semibold">🧹 Clear before seeding</label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button class="btn btn-success w-100 btn-lg glow-btn" type="submit">
+                            🌟 Seed Now 🌟
+                        </button>
+                    </form>
                 </div>
-                <button class="w-100 btn btn-primary btn-lg my-4" type="submit">Seed</button>
-            </form>
+            </div>
         </div>
     </div>
 </div>

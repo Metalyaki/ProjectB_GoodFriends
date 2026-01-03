@@ -4,54 +4,71 @@
 
     ViewData["Title"] = "FriendsByCountry Overview";
 }
+<div id="friends-by-country-page">
+    <div class="text-center my-5">
+        <h1 class="display-2 fw-bold text-gradient">🌍 Friends By Country 🌍</h1>
+        <p class="lead text-muted">Discover your friends across Scandinavia in style</p>
+    </div>
 
-<div class="text-center">
-    <h1 class="display-4">Friends By Country</h1>
-</div>
+    <div class="container py-5" id="webapi-info">
+        <h2 class="mb-4 border-bottom">Friends Info</h2>
+        <p class="fs-5 text-secondary mb-5">All friends in each country, beautifully displayed.</p>
 
-<div class="container px-4 py-4" id="webapi-info">
-    <h2 class="pb-2 border-bottom">Friends info</h2>
-    <p>All friends in each country.</p>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-4 g-4">
+            <!-- Sweden -->
+            <div class="col">
+                <div class="card h-100 shadow-lg border-0 rounded-4 hover-card text-center bg-light">
+                    <div class="card-body">
+                        <img src="~/lib/SVG-ProjB/se.svg" alt="Sweden flag" class="mb-3 flag-icon" />
+                        <h4 class="fw-bold text-dark">Sweden</h4>
+                        <span class="badge bg-primary fs-6 mb-2">@Model.SwedenCount Friends</span>
+                        <div>
+                            <a href="#list-of-items" class="btn btn-primary btn-sm glow-btn">See details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 py-5">
-        <div class="col d-flex align-items-start">
-            <img src="~/lib/SVG-ProjB/se.svg" alt="People icon" class="me-3" style="width:1.75rem; height:1.75rem;" />
-            <div>
-                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Sweden</h3>
-                <p>@Model.SwedenCount friends</p>
-                <a href="#list-of-items" class="btn btn-primary">
-                    See details
-                </a>
+            <!-- Norway -->
+            <div class="col">
+                <div class="card h-100 shadow-lg border-0 rounded-4 hover-card text-center bg-light">
+                    <div class="card-body">
+                        <img src="~/lib/SVG-ProjB/sj.svg" alt="Norway flag" class="mb-3 flag-icon" />
+                        <h4 class="fw-bold text-dark">Norway</h4>
+                        <span class="badge bg-success fs-6 mb-2">@Model.NorwayCount Friends</span>
+                        <div>
+                            <a href="#list-of-items" class="btn btn-success btn-sm glow-btn">See details</a>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="col d-flex align-items-start">
-            <img src="~/lib/SVG-ProjB/sj.svg" alt="People icon" class="me-3" style="width:1.75rem; height:1.75rem;" />
-            <div>
-                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Norway</h3>
-                <p>@Model.NorwayCount friends</p>
-                <a href="#list-of-items" class="btn btn-primary">
-                    See details
-                </a>
+
+            <!-- Denmark -->
+            <div class="col">
+                <div class="card h-100 shadow-lg border-0 rounded-4 hover-card text-center bg-light">
+                    <div class="card-body">
+                        <img src="~/lib/SVG-ProjB/dk.svg" alt="Denmark flag" class="mb-3 flag-icon" />
+                        <h4 class="fw-bold text-dark">Denmark</h4>
+                        <span class="badge bg-danger fs-6 mb-2">@Model.DenmarkCount Friends</span>
+                        <div>
+                            <a href="#list-of-items" class="btn btn-danger btn-sm glow-btn">See details</a>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="col d-flex align-items-start">
-            <img src="~/lib/SVG-ProjB/dk.svg" alt="People icon" class="me-3" style="width:1.75rem; height:1.75rem;" />
-            <div>
-                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Denmark</h3>
-                <p>@Model.DenmarkCount friends</p>
-                <a href="#list-of-items" class="btn btn-primary">
-                    See details
-                </a>
-            </div>
-        </div>
-        <div class="col d-flex align-items-start">
-            <img src="~/lib/SVG-ProjB/fi.svg" alt="People icon" class="me-3" style="width:1.75rem; height:1.75rem;" />
-            <div>
-                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Finland</h3>
-                <p>@Model.FinlandCount friends</p>
-                <a href="#list-of-items" class="btn btn-primary">
-                    See details
-                </a>
+
+            <!-- Finland -->
+            <div class="col">
+                <div class="card h-100 shadow-lg border-0 rounded-4 hover-card text-center bg-light">
+                    <div class="card-body">
+                        <img src="~/lib/SVG-ProjB/fi.svg" alt="Finland flag" class="mb-3 flag-icon" />
+                        <h4 class="fw-bold text-dark">Finland</h4>
+                        <span class="badge bg-warning fs-6 mb-2">@Model.FinlandCount Friends</span>
+                        <div>
+                            <a href="#list-of-items" class="btn btn-warning btn-sm glow-btn">See details</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

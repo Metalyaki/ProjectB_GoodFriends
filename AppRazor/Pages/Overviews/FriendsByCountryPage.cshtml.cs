@@ -24,10 +24,25 @@ namespace AppRazor.Namespace
         {
             GuestInfo = await _adminService.GuestInfoAsync();
 
-            SwedenCount = GuestInfo.Item.Friends.Where( f => f.Country == "Sweden" && f.City == null).First().NrFriends;
-            NorwayCount = GuestInfo.Item.Friends.Where( f => f.Country == "Norway" && f.City == null).First().NrFriends;
-            DenmarkCount = GuestInfo.Item.Friends.Where( f => f.Country == "Denmark" && f.City == null).First().NrFriends;
-            FinlandCount = GuestInfo.Item.Friends.Where( f => f.Country == "Finland" && f.City == null).First().NrFriends;
+                SwedenCount = GuestInfo.Item.Friends
+                    .Where(f => f.Country == "Sweden" && f.City == null)
+                    .Select(f => f.NrFriends)
+                    .FirstOrDefault(); // returns 0 if no match
+
+                NorwayCount  = GuestInfo.Item.Friends
+                    .Where(f => f.Country == "Norway" && f.City == null)
+                    .Select(f => f.NrFriends)
+                    .FirstOrDefault();
+
+                DenmarkCount = GuestInfo.Item.Friends
+                    .Where(f => f.Country == "Denmark" && f.City == null)
+                    .Select(f => f.NrFriends)
+                    .FirstOrDefault();
+
+                FinlandCount = GuestInfo.Item.Friends
+                    .Where(f => f.Country == "Finland" && f.City == null)
+                    .Select(f => f.NrFriends)
+                    .FirstOrDefault();
 
             return Page();
         }

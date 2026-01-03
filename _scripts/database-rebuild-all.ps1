@@ -9,7 +9,7 @@
 
 # example:
 # .\database-rebuild-all.ps1 sql-music sqlserver docker dbo ../AppWebApi
-# .\database-rebuild-all.ps1 sql-music sqlserver docker dbo ../AppRazor
+# .\database-rebuild-all.ps1 sql-music mysql docker dbo ../AppRazor
 # .\database-rebuild-all.ps1 sql-music sqlserver docker dbo ../AppMvc
 
 # Exit immediately if any command fails

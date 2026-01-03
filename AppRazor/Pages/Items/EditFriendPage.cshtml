@@ -1,0 +1,196 @@
+﻿@page
+@using MyApp.Namespace
+@model MyApp.Namespace.EditFriendPageModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@attribute [IgnoreAntiforgeryToken]
+
+<div class="container px-4 py-4" id="edit-friend-page">
+
+    <div class="text-center my-4">
+        <h1 class="fw-bold text-gradient">Edit details of a friend</h1>
+    </div>
+
+    <h2 class="pb-2 border-bottom d-flex align-items-center justify-content-between">
+        <span class="fw-semibold">Friend Information</span>
+        <div class="d-flex gap-2">
+            <a href="~/Lists/ListOfFriendsPage" class="glow-btn">
+                <i class="bi bi-arrow-left-circle fs-4 text-secondary"></i>
+            </a>
+        </div>
+    </h2>
+
+    <form method="post" class="needs-validation" novalidate>
+
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-4">
+            <div class="col-md-7 col-lg-10">
+
+                <!-- Hidden IDs -->
+                <input type="hidden" asp-for="Friend.FriendId" />
+                @if (Model.Friend.Address != null)
+                {
+                    <input type="hidden" asp-for="Friend.Address.AddressId" />
+                }
+
+                <!-- Friend details -->
+                <div class="row g-3 mb-4 bordered-box">
+
+                    <div class="col-sm-6">
+                        <label class="form-label fw-semibold">First Name</label>
+                        <input asp-for="Friend.editFirstName" class="form-control fancy-input" />
+                        <span asp-validation-for="Friend.editFirstName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="form-label fw-semibold">Last Name</label>
+                        <input asp-for="Friend.editLastName" class="form-control fancy-input" />
+                        <span asp-validation-for="Friend.editLastName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input asp-for="Friend.editEmail" class="form-control fancy-input" />
+                        <span asp-validation-for="Friend.editEmail" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="col-sm-12 mt-3">
+                        <label class="form-label fw-semibold">Address</label>
+
+                        @if (Model.Friend.Address == null)
+                        {
+                            <input type="text" class="form-control fancy-input" value="No address available" readonly>
+                        }
+                        else
+                        {
+                            <div class="row g-2">
+                                <div class="col-sm-12">
+                                    <label class="form-label small text-muted">Street</label>
+                                    <input asp-for="Friend.Address.editStreetAddress" class="form-control fancy-input mb-2" />
+                                    <span asp-validation-for="Friend.Address.editStreetAddress" class="invalid-feedback"></span>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="form-label small text-muted">Zip Code</label>
+                                    <input asp-for="Friend.Address.editZipCode" class="form-control fancy-input mb-2" />
+                                    <span asp-validation-for="Friend.Address.editZipCode" class="invalid-feedback"></span>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="form-label small text-muted">City</label>
+                                    <input asp-for="Friend.Address.editCity" class="form-control fancy-input mb-2" />
+                                    <span asp-validation-for="Friend.Address.editCity" class="invalid-feedback"></span>
+                                </div>
+
+                                <div class="col-sm-12">
+                                    <label class="form-label small text-muted">Country</label>
+                                    <input asp-for="Friend.Address.editCountry" class="form-control fancy-input" />
+                                    <span asp-validation-for="Friend.Address.editCountry" class="invalid-feedback"></span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Pets -->
+                <div class="row g-2 mb-4 bordered-box">
+                    <h3 class="pb-2 border-bottom">Pets</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-10 themed-grid-head-col fw-bold">Pet</div>
+                        <div class="col-md-2 themed-grid-head-col fw-bold">Delete</div>
+                    </div>
+
+                    @if (Model.Friend.Pets == null || !Model.Friend.Pets.Any())
+                    {
+                        <div class="row mb-2 text-center">
+                            <div class="col-md-12 themed-grid-col">No pets available</div>
+                        </div>
+                    }
+                    else
+                    {
+                        @for (int i = 0; i < Model.Friend.Pets.Count; i++)
+                        {
+                            var pet = Model.Friend.Pets[i];
+
+                            <input type="hidden" name="Friend.Pets[@i].PetId" value="@pet.PetId" />
+                            <input type="hidden" name="Friend.Pets[@i].Name" value="@pet.Name" />
+                            <input type="hidden" name="Friend.Pets[@i].Kind" value="@pet.Kind" />
+                            <input type="hidden" name="Friend.Pets[@i].Mood" value="@pet.Mood" />
+                            <input type="hidden" name="Friend.Pets[@i].StatusIM" value="@pet.StatusIM" />
+
+                            if (pet.StatusIM != StatusIM.Deleted)
+                            {
+                                <div class="row mb-2 text-center">
+                                    <div class="col-md-10 themed-grid-col hover-card">
+                                        @pet.Name the @pet.Kind
+                                    </div>
+                                    <div class="col-md-2 themed-grid-col">
+                                        <button type="submit"
+                                                formaction="?handler=DeletePet&petId=@pet.PetId"
+                                                class="btn btn-danger btn-sm w-100">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    }
+                </div>
+
+                <!-- Quotes -->
+                <div class="row g-2 mb-4 bordered-box">
+                    <h3 class="pb-2 border-bottom">Quotes</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-10 themed-grid-head-col fw-bold">Quote</div>
+                        <div class="col-md-2 themed-grid-head-col fw-bold">Delete</div>
+                    </div>
+
+                    @if (Model.Friend.Quotes == null || !Model.Friend.Quotes.Any())
+                    {
+                        <div class="row mb-2 text-center">
+                            <div class="col-md-12 themed-grid-col">No quotes available</div>
+                        </div>
+                    }
+                    else
+                    {
+                        @for (int i = 0; i < Model.Friend.Quotes.Count; i++)
+                        {
+                            var quote = Model.Friend.Quotes[i];
+
+                            <input type="hidden" name="Friend.Quotes[@i].QuoteId" value="@quote.QuoteId" />
+                            <input type="hidden" name="Friend.Quotes[@i].QuoteText" value="@quote.QuoteText" />
+                            <input type="hidden" name="Friend.Quotes[@i].Author" value="@quote.Author" />
+                            <input type="hidden" name="Friend.Quotes[@i].StatusIM" value="@quote.StatusIM" />
+
+                            if (quote.StatusIM != StatusIM.Deleted)
+                            {
+                                <div class="row mb-2 text-center">
+                                    <div class="col-md-10 themed-grid-col hover-card">@quote.QuoteText</div>
+                                    <div class="col-md-2 themed-grid-col">
+                                        <button type="submit"
+                                                formaction="?handler=DeleteQuote&quoteId=@quote.QuoteId"
+                                                class="btn btn-danger btn-sm w-100">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    }
+                </div>
+                <button type="submit"
+                        formaction="?handler=Save"
+                        class="btn btn-success glow-btn w-100 mt-3 fw-semibold">
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section script
+{
+    <!-- -->
+    <partial name="_ValidationScriptsPartial" />
+}

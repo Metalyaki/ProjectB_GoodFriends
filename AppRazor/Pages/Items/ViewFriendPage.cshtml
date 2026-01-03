@@ -1,0 +1,133 @@
+﻿@page
+@model MyApp.Namespace.ViewFriendPageModel
+@{
+}
+
+<div class="container px-4 py-4" id="view-group">
+    <div class="text-center my-4">
+        <h1 class="fw-bold text-gradient">View details of a friend</h1>
+    </div>
+
+<h2 class="pb-2 border-bottom d-flex align-items-center justify-content-between">
+    <span class="fw-semibold">Friend Information</span>
+    <div class="d-flex gap-2">
+        <!-- Edit button -->
+        <a href="~/Items/EditFriendPage?id=@Model.Friend.FriendId" class="glow-btn">
+            <i class="bi bi-pencil-square fs-4 text-secondary"></i>
+        </a>
+        <!-- Back to list button -->
+        <a href="~/Lists/ListOfFriendsPage" class="glow-btn">
+            <i class="bi bi-arrow-left-circle fs-4 text-secondary"></i>
+        </a>
+    </div>
+</h2>
+
+
+    <form class="needs-validation" novalidate>
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-4">
+            <div class="col-md-7 col-lg-10">
+
+                <!-- Friend details -->
+                <div class="row g-3 mb-4 bordered-box">
+                    <div class="col-sm-6">
+                        <label for="friendName" class="form-label fw-semibold">Name</label>
+                        <input type="text" class="form-control fancy-input" id="friendName" 
+                               value="@Model.Friend.FirstName @Model.Friend.LastName" readonly>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="birthday" class="form-label fw-semibold">Birthday</label>
+                        <input type="text" class="form-control fancy-input" id="birthday" 
+                               value="@(Model.Friend?.Birthday.HasValue == true 
+                                        ? Model.Friend?.Birthday.Value.ToString("yyyy-MM-dd") 
+                                        : "No birthday available")" readonly>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="col-sm-12 mt-3">
+                        <label class="form-label fw-semibold">Address</label>
+
+                        @if (Model.Friend?.Address == null)
+                        {
+                            <input type="text" class="form-control fancy-input" id="address" 
+                                   value="No address available" readonly>
+                        }
+                        else
+                        {
+                            <div class="row g-2">
+                                <div class="col-sm-12">
+                                    <label for="streetAddress" class="form-label small text-muted">Street</label>
+                                    <input type="text" class="form-control fancy-input mb-2" id="streetAddress" 
+                                           value="@Model.Friend.Address.StreetAddress @Model.Friend.Address.ZipCode" readonly>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="city" class="form-label small text-muted">City</label>
+                                    <input type="text" class="form-control fancy-input mb-2" id="city" 
+                                           value="@Model.Friend.Address.City" readonly>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="country" class="form-label small text-muted">Country</label>
+                                    <input type="text" class="form-control fancy-input" id="country" 
+                                           value="@Model.Friend.Address.Country" readonly>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Pets -->
+                <div class="row g-2 mb-4 bordered-box">
+                    <h3 class="pb-2 border-bottom">Pets</h3>
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-12 themed-grid-head-col fw-bold">Pet names</div>
+                    </div>
+
+                    @if (Model.Friend?.Pets == null || !Model.Friend.Pets.Any())
+                    {
+                        <div class="row mb-2 text-center">
+                            <div class="col-md-12 themed-grid-col">No pets available</div>
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (Models.Interfaces.IPet item in Model.Friend?.Pets)
+                        {
+                            <div class="row mb-2 text-center">
+                                <div class="col-md-12 themed-grid-col hover-card">
+                                    @(Model.Friend.Pets != null ? $"{item.Name} the {item.Kind}" : "No pets available")
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+
+                <!-- Quotes -->
+                <div class="row g-2 mb-4 bordered-box">
+                    <h3 class="pb-2 border-bottom">Quotes</h3>
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-10 themed-grid-head-col fw-bold">Quote</div>
+                        <div class="col-md-2 themed-grid-head-col fw-bold">Author</div>
+                    </div>
+
+                    @if (Model.Friend?.Quotes == null || !Model.Friend.Quotes.Any())
+                    {
+                        <div class="row mb-2 text-center">
+                            <div class="col-md-12 themed-grid-col">No quotes available</div>
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (Models.Interfaces.IQuote item in Model.Friend?.Quotes)
+                        {
+                            <div class="row mb-2 text-center">
+                                <div class="col-md-10 themed-grid-col hover-card">@item.QuoteText</div>
+                                <div class="col-md-2 themed-grid-col text-secondary">@item.Author</div>
+                            </div>
+                        }    
+                    }
+                </div>
+
+            </div>
+        </div>
+    </form>
+</div>
